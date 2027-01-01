@@ -64,9 +64,6 @@
 				this.estado(),
 			);
 			this.pintar();
-			window.addEventListener('pageshow', function () {
-				document.documentElement.style.visibility = '';
-			});
 			document.addEventListener('keydown', function (e) {
 				if (e.key === 'Escape' && eu.state.men) eu.setState({ men: false });
 			});
@@ -94,18 +91,12 @@
 			}
 		},
 
-		// Menu, sair rápido, animações, salvos e aviso: iguais em todas as telas.
+		// Menu, animações, salvos e aviso: iguais em todas as telas.
 		comum: function (s, up) {
 			var v = {
 				men: s.men,
 				menu: function () {
 					up({ men: !s.men });
-				},
-				// Esconde tudo na hora e troca a página pelo Google, para o botão Voltar não trazer esta tela.
-				sair: function (e) {
-					e.preventDefault();
-					document.documentElement.style.visibility = 'hidden';
-					location.replace('https://www.google.com.br/');
 				},
 				raiz: s.calmo ? 'r calmo' : 'r',
 				calma: function () {
