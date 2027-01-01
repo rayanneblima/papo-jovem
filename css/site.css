@@ -907,6 +907,38 @@ ul {
 		width: 60px;
 	}
 }
+@media (max-width: 760px) {
+	/* Assuntos da capa: os cinco e a saída em 3 x 2, sem rolagem lateral. */
+	.tb:has(> .as) {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.as {
+		display: contents;
+	}
+	.tp,
+	.tp:first-child,
+	.as ~ .sr {
+		min-height: 52px;
+		padding: 0 4px;
+		justify-content: center;
+		font-size: clamp(14px, 4.1vw, 17px);
+		border: 0 solid #3a3a40;
+	}
+	.tp:nth-child(-n + 3) {
+		border-bottom-width: 1px;
+	}
+	.tp:not(:nth-child(3)) {
+		border-right-width: 1px;
+	}
+	.tp .sg {
+		display: none;
+	}
+	.as ~ .sr {
+		text-decoration: underline;
+		text-underline-offset: 5px;
+	}
+}
 @media (max-width: 599px) {
 	.t1 {
 		font-size: clamp(36px, 11.8vw, 50px);
