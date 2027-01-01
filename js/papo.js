@@ -60,10 +60,13 @@
 		iniciar: function () {
 			var eu = this;
 			this.state = Object.assign(
-				{ men: false, fora: false, calmo: ler('calmo', false), salvos: ler('salvos', {}), toast: null },
+				{ men: false, calmo: ler('calmo', false), salvos: ler('salvos', {}), toast: null },
 				this.estado(),
 			);
 			this.pintar();
+			window.addEventListener('pageshow', function () {
+				document.documentElement.style.visibility = '';
+			});
 			document.addEventListener('keydown', function (e) {
 				if (e.key === 'Escape' && eu.state.men) eu.setState({ men: false });
 			});
@@ -89,10 +92,6 @@
 				var alvo = document.querySelector(this.state.men ? '.mn1 button' : '[aria-label="Abrir menu"]');
 				if (alvo) alvo.focus();
 			}
-			if (this.state.fora !== antes.fora) {
-				this.titulo = this.titulo || document.title;
-				document.title = this.state.fora ? 'Lista de compras' : this.titulo;
-			}
 		},
 
 		// Menu, sair rápido, animações, salvos e aviso: iguais em todas as telas.
@@ -102,12 +101,11 @@
 				menu: function () {
 					up({ men: !s.men });
 				},
-				fora: s.fora,
-				sair: function () {
-					up({ fora: true });
-				},
-				volta: function () {
-					up({ fora: false });
+				// Esconde tudo na hora e troca a página pelo Google, para o botão Voltar não trazer esta tela.
+				sair: function (e) {
+					e.preventDefault();
+					document.documentElement.style.visibility = 'hidden';
+					location.replace('https://www.google.com.br/');
 				},
 				raiz: s.calmo ? 'r calmo' : 'r',
 				calma: function () {
